@@ -5,6 +5,8 @@ markup, CSS and script inline, no build step, no external requests. Open the fil
 browser to run it.
 
 - `line-4/index.html`: Northside Works, Line 4.
+- `line-4-festive/index.html`: a copy of Line 4 dressed for the festive season (see The festive
+  copy).
 - `index.html`: the front page, listing and linking every factory. Same rules as a factory
   page: one file, nothing loaded from elsewhere. It follows the system light/dark setting
   with Rosé Pine Dawn and Moon; colours come only from that palette, and every text pair
@@ -562,6 +564,25 @@ People
 
 Scene
 - A compass, and a spinning block-model lightning bolt on the forklift charging station.
+
+## The festive copy
+
+`line-4-festive/index.html` is Line 4 with only what is drawn, said and themed changed; most of
+it is in its `festive dressing` section, called from `buildScene()` (`buildFestive`) and
+`frame()` (`drawSnow`). There is no build step joining the two pages, so:
+- A fix or change to Line 4's simulation goes into both, in the same commit. `git diff --no-index
+  line-4/index.html line-4-festive/index.html` should show nothing but dressing.
+- Decorations never touch the simulation: no `Math.random()` (scatter comes from `hash`), no
+  obstacles, no writes to `sim`. Check it by stepping both pages from the same seed, building the
+  scene at the same steps in each, and comparing the counts and where everyone is: identical,
+  to the last digit.
+- They keep the clearances above. Hats are no taller than the hard hats they stand for, wreaths
+  and lights hang above the back aisle, and the tree and snowman stand in a yard (`YARD`) past
+  the east end where nobody goes.
+- Lights on walls and machines shine steadily, so the render cache keeps them; twinkling, they
+  cost a quarter of the frame. Only the trees twinkle, by the simulation's clock. All of them go
+  out with the power.
+- The snow falls on a canvas of its own (`#snow`) behind the scene's, so none falls indoors.
 
 ## Checking a change
 

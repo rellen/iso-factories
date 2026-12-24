@@ -23,6 +23,15 @@ buttons, and drag to pan. Hover over anything to identify it, click it to select
 right-click a machine (or long-press it) for its actions. The status panel can be put away;
 on a phone the view fills the screen and the panel opens as a sheet.
 
+## Northside Works, Line 4: festive shift
+
+[`line-4-festive/index.html`](line-4-festive/index.html)
+
+Line 4 dressed for the festive season: painted widgets come out as ribboned gifts, the arms,
+roof columns and handrails are candy-striped, the robots wear antlers and red noses, and snow
+falls outside round a decorated tree and a snowman. Only what is drawn and said differs: from
+the same random numbers it runs exactly as Line 4 does, with the same controls.
+
 ## Talks
 
 [`talks/line-4/index.html`](talks/line-4/index.html)
