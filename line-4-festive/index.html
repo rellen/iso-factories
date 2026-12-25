@@ -2549,7 +2549,10 @@
     if (sim.dock.claim === f) sim.dock.claim = null;
     f.avoid = { task: name, until: sim.t + 20 };
     f.waitT = 0;
-    forkGive(f, [{ to: [f.x, 10], h: f.h }, ...forkPark()]);
+    // Still in the charging bay (the way out never came clear), it goes back on charge. Sent to
+    // park from there, it cut straight across from the charger and kept its claim on it, so
+    // neither lift could charge again, and in the end both stood flat and the line stopped.
+    forkGive(f, f.alc ? chargeLeg(f) : [{ to: [f.x, 10], h: f.h }, ...forkPark()]);
     f.task = null; f.transfer = false;
   }
   const stackLeg = f => [{ to: [STACK_PICK[0], 10], h: null }, { lift: 0, t: 0.8, dyn: () => 0.15 * sim.emptyStack + 0.35 }, { to: STACK_PICK, h: [0, 1] },
@@ -2698,12 +2701,13 @@
     bay(BREAKDOWN_PICK[0], BREAKDOWN_PICK, [0, -1], [{ lift: 0.6, t: 1.0, gets: 'pallet', on: () => { sim.breakdown.pallet = null; f.carrying = { kind: 'empty' }; } }], under(FORK_FLOOR)),
     toDock ? dockOutLeg(f) : stackLeg(f),
   ]);
+  const chargeLeg = f => [{ to: FORK_DOCK, h: [1, 0], on: () => { f.charging = true; } }, { charge: true }];
   const forkCharge = f => {
     const exit = forkExit(f);              // work out the exit before claiming the bay
     f.alc = true;
     // (backing down to the bay's approach: nose first, its forks would reach out over the dock track)
     forkGive(f, [...exit, { to: [WX + 2.5, 10], h: [-1, 0] }, { to: FORK_APPROACH, h: [0, -1] },
-      { to: FORK_DOCK, h: [1, 0], on: () => { f.charging = true; } }, { charge: true }]);
+      ...chargeLeg(f)]);
   };
   const forkReturn = f => forkGive(f, [...forkExit(f), ...forkPark()]);
 
@@ -2888,8 +2892,11 @@
     // on foot, say), along the lane, and out to where it was last clear. Straight there from part
     // way into a bay, it went through the paint store.
     // (Along the lane it faces along it, the way it came: side on, it is wider than the lane.)
+    // Part way out of the bay it was last clear in, it goes straight back in: out onto the lane
+    // first, it needed the very floor the other lift was backing off over, and both waited for good.
     const c = f.clear, here = [f.x, f.y], h = f.h, hl = [Math.sign(f.x - c.x) || h[0] || 1, 0], out = [], back = [];
-    const inBay = Math.abs(f.y - LIFT_LANE_Y) > 0.01, along = Math.abs(f.x - c.x) > 0.01;
+    const along = Math.abs(f.x - c.x) > 0.01, sameBay = !along && (f.y - LIFT_LANE_Y) * (c.y - LIFT_LANE_Y) > 0;
+    const inBay = !sameBay && Math.abs(f.y - LIFT_LANE_Y) > 0.01;
     if (inBay) out.push({ to: [f.x, LIFT_LANE_Y], h });
     if (along) out.push({ to: [c.x, LIFT_LANE_Y], h: hl });
     if (along) back.push({ to: [c.x, LIFT_LANE_Y], h: c.h }, { to: [f.x, LIFT_LANE_Y], h: hl });

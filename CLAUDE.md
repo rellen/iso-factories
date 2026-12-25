@@ -399,6 +399,12 @@ the ways round things that walkers use.
   the lane first if the lift is part way into a bay, then along the lane facing along it (straight
   back from a bay it went through the paint store), and never again while backing off, or from
   where it is already clear of the lane: there it waits, and the back-offs piled up thousands deep.
+  Part way out of the very bay it was last clear in, it goes straight back in, not out onto the
+  lane first: the other lift, backing off already, needed that floor, and both waited for good.
+- A lift holds the charger (`alc`) from when it is sent there until it has backed out to the
+  approach. One that gives a job up before leaving the bay goes back on charge (`chargeLeg`).
+  Sent to park instead, it cut across the floor from the charger and kept its claim: neither
+  lift could charge again, and with both flat the line stopped for good.
 - A lift's fault waits until it stands off the lane and clear of every walking route, so a
   broken-down lift never shuts anyone in. The other lift carries on: only a job into the bay
   the broken one stands in waits for the repair (`blockedAt`), as does one into a bay a
